@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Library Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="library.html">Library</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <h1>Library Catalog</h1>
+        <p>Browse our collection. Availability shows whether a book is currently available for checkout.</p>
+        <div class="controls" style="text-align:center;margin:1em 0;">
+            <a class="btn" href="maintenance.html">Open Maintenance Page</a>
+        </div>
+
+    <div id="grid" class="book-grid" role="list" aria-live="polite"></div>
+
+        <script src="books-data.js"></script>
+        <script>
+            (function(){
+                // make books reloadable (can change via maintenance page)
+                let books = loadBooks();
+                const grid = document.getElementById('grid');
+
+                function makeCoverSVG(title){
+                    const initials = (title || '').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+                    const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns='http://www.w3.org/2000/svg' width='120' height='160'>
+  <rect width='100%' height='100%' fill='#f3f3f8' rx='6' />
+  <rect x='0' y='0' width='100%' height='30' fill='#333' rx='6' />
+  <text x='60' y='95' font-size='28' text-anchor='middle' font-family='Arial' fill='#333'>${initials}</text>
+</svg>`;
+                    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+                }
+
+                // render using safe DOM methods (avoid innerHTML with untrusted data)
+                function render(){
+                    // reload latest books from storage each render
+                    books = loadBooks();
+                    grid.innerHTML = '';
+                    books.forEach(b=>{
+                        const card = document.createElement('article');
+                        card.className = 'book-card';
+                        card.setAttribute('role','listitem');
+                        card.setAttribute('aria-label', b.title || 'Book');
+
+                        const img = document.createElement('img');
+                        img.className = 'cover';
+                        // prefer real cover if present (data URL or remote URL)
+                        if (b.cover) img.src = b.cover;
+                        else img.src = makeCoverSVG(b.title);
+                        img.alt = `Book cover — ${b.title}`;
+
+                        const body = document.createElement('div');
+                        body.className = 'card-body';
+                        const h3 = document.createElement('h3');
+                        h3.className = 'title';
+                        h3.textContent = b.title || 'Untitled';
+                        const p = document.createElement('p');
+                        p.className = 'author';
+                        p.textContent = 'by ' + (b.author || 'Unknown');
+                        body.appendChild(h3);
+                        body.appendChild(p);
+
+                        const statusWrap = document.createElement('div');
+                        const span = document.createElement('span');
+                        span.className = 'status ' + (b.status === 'available' ? 'available' : 'not-available');
+                        span.textContent = b.status === 'available' ? 'Available' : 'Not available';
+                        statusWrap.appendChild(span);
+
+                        card.appendChild(img);
+                        card.appendChild(body);
+                        card.appendChild(statusWrap);
+
+                        grid.appendChild(card);
+                    });
+                }
+
+                // update if another tab changes the stored books
+                window.addEventListener('storage', function(e){
+                    if(e.key === 'library_books_v1') render();
+                });
+
+                render();
+            })();
+        </script>
+    </main>
+</body>
+</html>

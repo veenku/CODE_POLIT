@@ -1,0 +1,119 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: white;
+}
+nav {
+    background: black;
+    padding: 1em;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 1em;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+h1 {
+    color: black;
+    margin-top: 2em;
+    text-align: center;
+}
+p {
+    text-align: center;
+    color: gray;
+}
+
+/* Book list styles */
+.book-list {
+    list-style: none;
+    max-width: 800px;
+    margin: 1.5em auto 3em;
+    padding: 0;
+}
+.book {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 1em;
+    margin: 0.5em 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.book-info .title {
+    margin: 0 0 0.25em 0;
+    font-size: 1.05em;
+    color: #222;
+}
+.book-info .author {
+    margin: 0;
+    color: gray;
+    font-size: 0.95em;
+}
+.status {
+    padding: 0.35em 0.6em;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+.available {
+    background: #e6ffed;
+    color: green;
+    border: 1px solid #bff0c9;
+}
+.not-available {
+    background: #fff6f6;
+    color: red;
+    border: 1px solid #f3c0c0;
+}
+
+/* Grid / card styles */
+.btn{
+    display:inline-block;
+    background: green;
+    color :white;
+    padding:0.5em 0.8em;
+    border-radius:4px;
+    text-decoration:none;
+    font-weight:700;
+}
+.book-grid{
+    max-width:1100px;
+    margin:1em auto 3em;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:1em;
+    padding:0 1em;
+}
+.book-card{
+    background: white;
+    padding:0.8em;
+    border-radius:8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    box-shadow:0 1px 4px rgba(0,0,0,0.06);
+}
+.book-card .cover{
+    width:120px;
+    height:160px;
+    object-fit:cover;
+    border-radius:6px;
+    margin-bottom:0.6em;
+}
+.book-card .card-body{ flex:1 }
+.book-card .title{ font-size:1em; margin:0 0 0.25em 0 }
+.book-card .author{ margin:0; color:#666; font-size:0.9em }
+
+@media (max-width:900px){
+    .book-grid{ grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width:480px){
+    .book-grid{ grid-template-columns: 1fr }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Library Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cover-hero{ background: linear-gradient(135deg, blue 0%, green 100%); color:white; padding:4em 0; text-align:center }
+    .login-card{ max-width:400px;margin:-2em auto 2em;background: white;padding:1.2em;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+    .login-card input{ width:100%; padding:0.6em; margin:0.5em 0 }
+    .muted{ color:rgba(255,255,255,0.9); opacity:0.9 }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="library.html">Library</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <header class="cover-hero">
+    <h1>Library Maintenance Portal</h1>
+    <p class="muted">Sign in to manage the book catalog</p>
+  </header>
+  <main>
+    <div class="login-card">
+      <form id="loginForm">
+        <label>Username<br><input id="username" required></label>
+        <label>Password<br><input id="password" type="password" required></label>
+        <div style="text-align:right;margin-top:0.5em">
+          <button class="btn" type="submit">Login</button>
+        </div>
+      </form>
+      <p style="font-size:0.9em;color:#666;margin-top:0.8em">Use the admin credentials to access the maintenance tools.</p>
+    </div>
+  </main>
+  <script>
+    // Local credentials (in-memory variables)
+    const ADMIN_USER = 'CODEPOLIT_Member';
+    const ADMIN_PASS = 'library123';
+    const SESSION_KEY = 'library_admin_session_v1';
+
+    function isLoggedIn(){
+      try{ return localStorage.getItem(SESSION_KEY) === '1' }catch(e){ return false }
+    }
+    if(isLoggedIn()){
+      // If already logged in, go to maintenance
+      location.replace('maintenance.html');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      if(u === ADMIN_USER && p === ADMIN_PASS){
+        localStorage.setItem(SESSION_KEY, '1');
+        location.replace('maintenance.html');
+      } else {
+        alert('Invalid credentials');
+      }
+    });
+  </script>
+</body>
+</html>
